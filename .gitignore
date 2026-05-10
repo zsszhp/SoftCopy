@@ -1,0 +1,44 @@
+# Generated output
+软件著作权申请资料/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.eggs/
+*.egg
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Node (from analyzed projects)
+node_modules/
+
+# DOCX toolkit build artifacts
+core/vendor/docx-toolkit/scripts/dotnet/**/bin/
+core/vendor/docx-toolkit/scripts/dotnet/**/obj/
+
+# Test artifacts
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Comate spec artifacts
+.comate/
