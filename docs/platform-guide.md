@@ -1,6 +1,6 @@
 # 平台安装指南
 
-software-copyright 支持 Codex、Claude Code、Comate 和 Trae 四大 AI 编程助手。本文详细说明每个平台的安装步骤和常见问题。
+software-copyright 支持 Codex、Claude Code、Comate、Trae、CodeBuddy、通义灵码/Qoder、MarsCode、Cursor、Windsurf、CodeGeeX、Kwaipilot 和 Augment 共 12 款 AI 编程助手。本文详细说明每个平台的安装步骤和常见问题。
 
 ## 通用安装（推荐）
 
@@ -13,8 +13,14 @@ python install/install.py
 安装脚本会按以下顺序检测平台：
 1. 检查 `~/.codex` 目录 -> Codex
 2. 检查 `~/.claude` 目录 -> Claude Code
-3. 检查当前项目 `.comate` 目录 -> Comate
-4. 检查当前项目 `.trae` 目录 -> Trae
+3. 检查 `~/.codebuddy` 目录 -> CodeBuddy
+4. 检查 `~/.codeium/windsurf` 目录 -> Windsurf
+5. 检查当前项目 `.comate` 目录 -> Comate
+6. 检查当前项目 `.trae` 目录 -> Trae
+7. 检查当前项目 `.agents` 目录 -> Qoder / CodeGeeX / Kwaipilot
+8. 检查当前项目 `.marscode` 目录 -> MarsCode
+9. 检查当前项目 `.cursor` 目录 -> Cursor
+10. 检查当前项目 `.augment` 目录 -> Augment
 
 如果自动检测失败，请用 `--platform` 参数手动指定。
 
@@ -237,6 +243,378 @@ A: 确保 `.trae/skills/software-copyright/SKILL.md` 存在且内容完整。重
 
 ---
 
+## CodeBuddy (腾讯)
+
+### 安装方式一：使用安装脚本
+
+```bash
+python install/install.py --platform codebuddy
+```
+
+安装脚本默认将适配器部署到用户级 `~/.codebuddy/skills/` 目录。如需项目级安装，请使用手动方式。
+
+### 安装方式二：手动复制
+
+**用户级安装**（推荐，所有项目可用）：
+
+```bash
+# 创建 CodeBuddy skills 目录
+mkdir -p ~/.codebuddy/skills/software-copyright
+
+# 复制核心工作流
+cp -R core ~/.codebuddy/skills/software-copyright/
+
+# 复制 CodeBuddy 适配器
+cp adapters/codebuddy/SKILL.md ~/.codebuddy/skills/software-copyright/
+```
+
+**项目级安装**（仅当前项目可用）：
+
+```bash
+mkdir -p <你的项目目录>/.codebuddy/skills/software-copyright
+cp -R core <你的项目目录>/.codebuddy/skills/software-copyright/
+cp adapters/codebuddy/SKILL.md <你的项目目录>/.codebuddy/skills/software-copyright/
+```
+
+### 验证安装
+
+确认以下文件存在：
+
+```text
+~/.codebuddy/skills/software-copyright/SKILL.md
+~/.codebuddy/skills/software-copyright/core/scripts/check_environment.py
+```
+
+### 使用
+
+在 CodeBuddy 中打开项目，输入：
+
+```
+帮我生成软著申请资料
+```
+
+### 常见问题
+
+**Q: CodeBuddy 不识别 SKILL.md？**
+
+A: 确认 CodeBuddy 版本支持 skill 功能。检查 `.codebuddy/skills/` 目录结构是否符合 CodeBuddy 的预期格式。
+
+---
+
+## 通义灵码 / Qoder (阿里)
+
+### 安装方式一：使用安装脚本
+
+```bash
+cd <你的项目目录>
+python install/install.py --platform qoder
+```
+
+### 安装方式二：手动复制
+
+```bash
+# 项目级安装（安装到 .agents/skills/ 目录）
+mkdir -p <你的项目目录>/.agents/skills/software-copyright
+cp -R core <你的项目目录>/.agents/skills/software-copyright/
+cp adapters/qoder/SKILL.md <你的项目目录>/.agents/skills/software-copyright/
+```
+
+### AGENTS.md 兼容
+
+通义灵码 / Qoder 同时支持 `AGENTS.md` 文件。如果你已在项目根目录使用 `AGENTS.md`，可以将适配器内容追加到 `AGENTS.md` 中，也可以继续使用 `.agents/skills/` 目录安装。
+
+### 验证安装
+
+确认以下文件存在：
+
+```text
+<你的项目目录>/.agents/skills/software-copyright/SKILL.md
+<你的项目目录>/.agents/skills/software-copyright/core/scripts/check_environment.py
+```
+
+### 使用
+
+在通义灵码 / Qoder 中打开项目，输入：
+
+```
+帮我生成软著申请资料
+```
+
+### 常见问题
+
+**Q: .agents/skills/ 和 .comate/skills/ 有什么区别？**
+
+A: `.agents/skills/` 是 Agent Skills 开放标准的目录，被 Qoder、CodeGeeX、Kwaipilot 等多个平台共用。`.comate/skills/` 是百度 Comate 专用的目录。
+
+---
+
+## MarsCode / 豆包 (字节跳动)
+
+### 安装方式一：使用安装脚本
+
+```bash
+cd <你的项目目录>
+python install/install.py --platform marscode
+```
+
+### 安装方式二：手动复制
+
+```bash
+# 项目级安装
+mkdir -p <你的项目目录>/.marscode/skills/software-copyright
+cp -R core <你的项目目录>/.marscode/skills/software-copyright/
+cp adapters/marscode/SKILL.md <你的项目目录>/.marscode/skills/software-copyright/
+```
+
+### 验证安装
+
+确认以下文件存在：
+
+```text
+<你的项目目录>/.marscode/skills/software-copyright/SKILL.md
+<你的项目目录>/.marscode/skills/software-copyright/core/scripts/check_environment.py
+```
+
+### 使用
+
+在 MarsCode 中打开项目，输入：
+
+```
+帮我生成软著申请资料
+```
+
+### 常见问题
+
+**Q: MarsCode 和 Trae 有什么区别？**
+
+A: 两者都是字节跳动旗下产品，但属于不同的 AI 编程助手。Trae 有独立的 `.trae/skills/` 目录，MarsCode 使用 `.marscode/skills/` 目录。请根据你使用的工具选择对应的适配器。
+
+---
+
+## Cursor (Cursor Inc.)
+
+### 安装方式一：使用安装脚本
+
+```bash
+cd <你的项目目录>
+python install/install.py --platform cursor
+```
+
+### 安装方式二：手动复制
+
+```bash
+# 项目级安装
+mkdir -p <你的项目目录>/.cursor/skills/software-copyright
+cp -R core <你的项目目录>/.cursor/skills/software-copyright/
+cp adapters/cursor/SKILL.md <你的项目目录>/.cursor/skills/software-copyright/
+```
+
+### 验证安装
+
+确认以下文件存在：
+
+```text
+<你的项目目录>/.cursor/skills/software-copyright/SKILL.md
+<你的项目目录>/.cursor/skills/software-copyright/core/scripts/check_environment.py
+```
+
+### 使用
+
+在 Cursor 中打开项目，输入：
+
+```
+帮我生成软著申请资料
+```
+
+### 常见问题
+
+**Q: Cursor 也扫描 .agents/skills/ 目录？**
+
+A: 是的，Cursor 支持跨代理兼容，会自动扫描 `.agents/skills/`、`.claude/skills/`、`.codex/skills/` 等目录。但建议使用 `.cursor/skills/` 目录以确保最佳兼容性。
+
+---
+
+## Windsurf (Codeium)
+
+### 安装方式一：使用安装脚本
+
+```bash
+python install/install.py --platform windsurf
+```
+
+安装脚本默认将适配器部署到用户级 `~/.codeium/windsurf/skills/` 目录。如需项目级安装，请使用手动方式。
+
+### 安装方式二：手动复制
+
+**用户级安装**（推荐，所有项目可用）：
+
+```bash
+# 创建 Windsurf skills 目录
+mkdir -p ~/.codeium/windsurf/skills/software-copyright
+
+# 复制核心工作流
+cp -R core ~/.codeium/windsurf/skills/software-copyright/
+
+# 复制 Windsurf 适配器
+cp adapters/windsurf/SKILL.md ~/.codeium/windsurf/skills/software-copyright/
+```
+
+**项目级安装**（仅当前项目可用）：
+
+```bash
+mkdir -p <你的项目目录>/.windsurf/skills/software-copyright
+cp -R core <你的项目目录>/.windsurf/skills/software-copyright/
+cp adapters/windsurf/SKILL.md <你的项目目录>/.windsurf/skills/software-copyright/
+```
+
+### 验证安装
+
+确认以下文件存在：
+
+```text
+~/.codeium/windsurf/skills/software-copyright/SKILL.md
+~/.codeium/windsurf/skills/software-copyright/core/scripts/check_environment.py
+```
+
+### 使用
+
+在 Windsurf 中打开项目，输入：
+
+```
+帮我生成软著申请资料
+```
+
+### 常见问题
+
+**Q: Windsurf 也扫描 .agents/skills/ 目录？**
+
+A: 是的，Windsurf 支持跨代理兼容，会自动扫描 `.agents/skills/` 和 `.claude/skills/` 目录。但建议使用 `.windsurf/skills/` 目录以确保最佳兼容性。
+
+---
+
+## CodeGeeX (智谱 AI)
+
+### 安装方式一：使用安装脚本
+
+```bash
+cd <你的项目目录>
+python install/install.py --platform codegeex
+```
+
+### 安装方式二：手动复制
+
+```bash
+# 项目级安装（安装到 .agents/skills/ 目录，遵循 Agent Skills 开放标准）
+mkdir -p <你的项目目录>/.agents/skills/software-copyright
+cp -R core <你的项目目录>/.agents/skills/software-copyright/
+cp adapters/agents-skills/SKILL.md <你的项目目录>/.agents/skills/software-copyright/
+```
+
+### 验证安装
+
+确认以下文件存在：
+
+```text
+<你的项目目录>/.agents/skills/software-copyright/SKILL.md
+<你的项目目录>/.agents/skills/software-copyright/core/scripts/check_environment.py
+```
+
+### 使用
+
+在 CodeGeeX 中打开项目，输入：
+
+```
+帮我生成软著申请资料
+```
+
+### 常见问题
+
+**Q: CodeGeeX 支持 .agents/skills/ 目录吗？**
+
+A: CodeGeeX 遵循 Agent Skills 开放标准，支持 `.agents/skills/` 目录。如果 CodeGeeX 不自动扫描该目录，请检查 CodeGeeX 版本是否支持 skill 功能。
+
+---
+
+## Kwaipilot (快手)
+
+### 安装方式一：使用安装脚本
+
+```bash
+cd <你的项目目录>
+python install/install.py --platform kwaipilot
+```
+
+### 安装方式二：手动复制
+
+```bash
+# 项目级安装（安装到 .agents/skills/ 目录，遵循 Agent Skills 开放标准）
+mkdir -p <你的项目目录>/.agents/skills/software-copyright
+cp -R core <你的项目目录>/.agents/skills/software-copyright/
+cp adapters/agents-skills/SKILL.md <你的项目目录>/.agents/skills/software-copyright/
+```
+
+### 验证安装
+
+确认以下文件存在：
+
+```text
+<你的项目目录>/.agents/skills/software-copyright/SKILL.md
+<你的项目目录>/.agents/skills/software-copyright/core/scripts/check_environment.py
+```
+
+### 使用
+
+在 Kwaipilot 中打开项目，输入：
+
+```
+帮我生成软著申请资料
+```
+
+### 常见问题
+
+**Q: Kwaipilot 和 CodeGeeX 共用同一个适配器？**
+
+A: 是的，Kwaipilot 和 CodeGeeX 都遵循 Agent Skills 开放标准，使用相同的 `.agents/skills/` 目录。它们共用 `adapters/agents-skills/` 适配器。
+
+---
+
+## Augment (Augment Code)
+
+### 安装方式一：使用安装脚本
+
+```bash
+cd <你的项目目录>
+python install/install.py --platform augment
+```
+
+### 安装方式二：手动复制
+
+```bash
+# 项目级安装
+mkdir -p <你的项目目录>/.augment/skills/software-copyright
+cp -R core <你的项目目录>/.augment/skills/software-copyright/
+cp adapters/augment/SKILL.md <你的项目目录>/.augment/skills/software-copyright/
+```
+
+### 验证安装
+
+确认以下文件存在：
+
+```text
+<你的项目目录>/.augment/skills/software-copyright/SKILL.md
+<你的项目目录>/.augment/skills/software-copyright/core/scripts/check_environment.py
+```
+
+### 使用
+
+在 Augment 中打开项目，输入：
+
+```
+帮我生成软著申请资料
+```
+
+---
+
 ## 添加新平台适配器
 
 如果你使用的 AI 编程助手不在支持列表中，可以自行创建适配器：
@@ -266,9 +644,33 @@ Supported platforms:
   claude-code      Claude Code (Anthropic)
                    Append instructions to project or user CLAUDE.md
 
-  comate           Comate (Baidu)
+  comate           Comate (百度)
                    Install to .comate/skills/software-copyright/ in current project
 
-  trae             Trae (ByteDance)
+  trae             Trae (字节跳动)
                    Install to .trae/skills/software-copyright/ in current project
+
+  codebuddy        CodeBuddy (腾讯)
+                   Install to ~/.codebuddy/skills/software-copyright/ (user-level) or .codebuddy/skills/software-copyright/ (project-level)
+
+  qoder            Qoder / 通义灵码 (阿里)
+                   Install to .agents/skills/software-copyright/ in current project (also compatible with AGENTS.md)
+
+  marscode         MarsCode / 豆包 (字节跳动)
+                   Install to .marscode/skills/software-copyright/ in current project
+
+  cursor           Cursor (Cursor Inc.)
+                   Install to .cursor/skills/software-copyright/ in current project
+
+  windsurf         Windsurf (Codeium)
+                   Install to ~/.codeium/windsurf/skills/software-copyright/ (user-level) or .windsurf/skills/software-copyright/ (project-level)
+
+  codegeex         CodeGeeX (智谱 AI)
+                   Install to .agents/skills/software-copyright/ in current project (Agent Skills open standard)
+
+  kwaipilot        Kwaipilot (快手)
+                   Install to .agents/skills/software-copyright/ in current project (Agent Skills open standard)
+
+  augment          Augment (Augment Code)
+                   Install to .augment/skills/software-copyright/ in current project
 ```

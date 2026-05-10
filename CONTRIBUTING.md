@@ -41,12 +41,15 @@ chore: update dependencies
 
 ### Adding a New Platform Adapter
 
+当前项目已支持 12 款 AI 编程助手（Codex、Claude Code、Comate、Trae、CodeBuddy、通义灵码/Qoder、MarsCode、Cursor、Windsurf、CodeGeeX、Kwaipilot、Augment）。如需添加新平台适配器：
+
 1. Create a new directory under `adapters/<platform-name>/`
 2. Write a `SKILL.md` (or equivalent) following the platform's skill format
 3. The workflow instructions in the adapter body should reference `core/scripts/` paths
-4. Update `install/install.py` to include the new platform
+4. Update `install/install.py` to include the new platform in the `PLATFORMS` dictionary
 5. Add platform-specific installation instructions to `docs/platform-guide.md`
-6. Add tests if the adapter has platform-specific logic
+6. Update `README.md` and `README.en.md` platform tables and install commands
+7. Add tests if the adapter has platform-specific logic
 
 ### Testing
 

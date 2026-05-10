@@ -176,20 +176,15 @@ pandoc <文件名>.docx -o <文件名>.pdf
 
 ### 如何添加新的平台适配器？
 
-1. 在 `adapters/` 下创建新目录，如 `adapters/windsurf/`
+当前项目已支持 12 款 AI 编程助手（Codex、Claude Code、Comate、Trae、CodeBuddy、通义灵码/Qoder、MarsCode、Cursor、Windsurf、CodeGeeX、Kwaipilot、Augment）。如需添加更多平台：
+
+1. 在 `adapters/` 下创建新目录，如 `adapters/new-platform/`
 2. 编写平台入口文件（SKILL.md 或对应格式），内容参考 `adapters/codex/SKILL.md`
 3. 入口文件中引用 `core/scripts/` 下的脚本
-4. 在 `install/install.py` 的 `PLATFORMS` 字典中添加：
-   ```python
-   "windsurf": {
-       "display": "Windsurf",
-       "adapter_dir": "windsurf",
-       "target_path": ".windsurf/skills/software-copyright",
-       "description": "Install to .windsurf/skills/software-copyright/ in current project",
-   }
-   ```
-5. 测试安装：`python install/install.py --platform windsurf`
-6. 提交 PR
+4. 在 `install/install.py` 的 `PLATFORMS` 字典中添加新平台配置
+5. 测试安装：`python install/install.py --platform new-platform`
+6. 在 `docs/platform-guide.md` 中添加平台安装指南
+7. 提交 PR
 
 ## 其他问题
 

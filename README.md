@@ -11,7 +11,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Python 3.8+](https://img.shields.io/badge/Python-3.8%2B-blue.svg)](https://www.python.org/)
-[![Platforms](https://img.shields.io/badge/Platforms-Codex%20%7C%20Claude%20Code%20%7C%20Comate%20%7C%20Trae-green.svg)](docs/platform-guide.md)
+[![Platforms](https://img.shields.io/badge/Platforms-12%20AI%20Assistants-green.svg)](docs/platform-guide.md)
 
 **从真实项目自动生成中国软件著作权申请所需的全套材料（操作手册、代码材料、申请表信息）**
 
@@ -46,7 +46,7 @@
 
 ## 功能亮点
 
-- **跨平台支持**：适配 Codex、Claude Code、Comate、Trae 四大 AI 编程助手，一套核心 + 多端适配器
+- **跨平台支持**：适配 Codex、Claude Code、Comate、Trae、CodeBuddy、通义灵码/Qoder、MarsCode、Cursor、Windsurf、CodeGeeX、Kwaipilot、Augment 共 12 款 AI 编程助手，一套核心 + 多端适配器
 - **只抽真实代码**：代码材料只来自开发者已有项目，禁止 AI 编造源码，适合对材料真实性敏感的开发者
 - **7 道人工门禁**：环境确认、业务理解、申请表字段、代码选择、截图方式、Markdown 确认、最终验证，关键节点必须用户确认
 - **自动项目分析**：自动识别框架、路由、页面、组件、入口文件，推断软件名称、功能候选和运行环境
@@ -72,17 +72,26 @@
 ```text
 ┌────────────────────────────────────────────────────────────┐
 │                     AI Coding Assistant                     │
-│  (Codex / Claude Code / Comate / Trae)                     │
+│  (Codex / Claude Code / Comate / Trae /     │
+│   CodeBuddy / Qoder / MarsCode /            │
+│   Cursor / Windsurf / CodeGeeX /            │
+│   Kwaipilot / Augment)                      │
 └──────────────┬─────────────────────────────┬───────────────┘
                │                             │
     ┌──────────▼──────────┐     ┌───────────▼───────────┐
     │     adapters/        │     │       core/            │
     │  ┌──────────────┐   │     │  ┌──────────────────┐  │
-    │  │ codex/       │   │     │  │ scripts/         │  │
+│  │ codex/       │   │     │  │ scripts/         │  │
     │  │ claude-code/ │   │     │  │  - analyze        │  │
     │  │ comate/      │◄──┼─────┼──┤  - extract        │  │
     │  │ trae/        │   │     │  │  - generate        │  │
-    │  └──────────────┘   │     │  │  - build          │  │
+    │  │ codebuddy/   │   │     │  │  - build          │  │
+    │  │ qoder/       │   │     │  │  - confirm         │  │
+    │  │ marscode/    │   │     │  └──────────────────┘  │
+    │  │ cursor/      │   │     │  references/            │
+    │  │ windsurf/    │   │     │  vendor/docx-toolkit    │
+    │  │ agents-skills│   │     └─────────────────────────┘
+    │  │ augment/     │   │
     │  SKILL.md / CLAUDE.md    │  │  - confirm         │  │
     └─────────────────────┘     │  └──────────────────┘  │
                                 │  references/            │
@@ -122,6 +131,14 @@ python install/install.py --platform codex         # Codex (OpenAI)
 python install/install.py --platform claude-code    # Claude Code (Anthropic)
 python install/install.py --platform comate         # Comate (百度)
 python install/install.py --platform trae           # Trae (字节跳动)
+python install/install.py --platform codebuddy      # CodeBuddy (腾讯)
+python install/install.py --platform qoder          # Qoder / 通义灵码 (阿里)
+python install/install.py --platform marscode       # MarsCode / 豆包 (字节跳动)
+python install/install.py --platform cursor         # Cursor
+python install/install.py --platform windsurf       # Windsurf (Codeium)
+python install/install.py --platform codegeex       # CodeGeeX (智谱 AI)
+python install/install.py --platform kwaipilot      # Kwaipilot (快手)
+python install/install.py --platform augment        # Augment
 ```
 
 Windows 用户也可以使用 PowerShell：
@@ -158,8 +175,16 @@ AI 会按流程引导你确认关键信息，并在当前项目目录下生成 `
 | --- | --- | --- |
 | **Codex** (OpenAI) | `install.py --platform codex` 或手动复制到 `~/.codex/skills/software-copyright/` | `adapters/codex/` |
 | **Claude Code** (Anthropic) | `install.py --platform claude-code` 或追加到 `CLAUDE.md` | `adapters/claude-code/` |
-| **Comate** (Baidu) | `install.py --platform comate` 或复制到 `.comate/skills/software-copyright/` | `adapters/comate/` |
-| **Trae** (ByteDance) | `install.py --platform trae` 或复制到 `.trae/skills/software-copyright/` | `adapters/trae/` |
+| **Comate** (百度) | `install.py --platform comate` 或复制到 `.comate/skills/software-copyright/` | `adapters/comate/` |
+| **Trae** (字节跳动) | `install.py --platform trae` 或复制到 `.trae/skills/software-copyright/` | `adapters/trae/` |
+| **CodeBuddy** (腾讯) | `install.py --platform codebuddy` 或复制到 `~/.codebuddy/skills/software-copyright/` | `adapters/codebuddy/` |
+| **Qoder / 通义灵码** (阿里) | `install.py --platform qoder` 或复制到 `.agents/skills/software-copyright/` | `adapters/qoder/` |
+| **MarsCode / 豆包** (字节跳动) | `install.py --platform marscode` 或复制到 `.marscode/skills/software-copyright/` | `adapters/marscode/` |
+| **Cursor** (Cursor Inc.) | `install.py --platform cursor` 或复制到 `.cursor/skills/software-copyright/` | `adapters/cursor/` |
+| **Windsurf** (Codeium) | `install.py --platform windsurf` 或复制到 `~/.codeium/windsurf/skills/software-copyright/` | `adapters/windsurf/` |
+| **CodeGeeX** (智谱 AI) | `install.py --platform codegeex` 或复制到 `.agents/skills/software-copyright/` | `adapters/agents-skills/` |
+| **Kwaipilot** (快手) | `install.py --platform kwaipilot` 或复制到 `.agents/skills/software-copyright/` | `adapters/agents-skills/` |
+| **Augment** (Augment Code) | `install.py --platform augment` 或复制到 `.augment/skills/software-copyright/` | `adapters/augment/` |
 
 详细安装说明见 [平台安装指南](docs/platform-guide.md)。
 
@@ -316,8 +341,22 @@ software-copyright/
 │   │   └── install.md
 │   ├── comate/                  #   Comate 适配器
 │   │   └── SKILL.md             #     Comate Skill 入口
-│   └── trae/                    #   Trae 适配器
-│       └── SKILL.md             #     Trae Skill 入口
+│   ├── trae/                    #   Trae 适配器
+│   │   └── SKILL.md             #     Trae Skill 入口
+│   ├── codebuddy/               #   CodeBuddy 适配器（腾讯）
+│   │   └── SKILL.md
+│   ├── qoder/                   #   通义灵码/Qoder 适配器（阿里）
+│   │   └── SKILL.md
+│   ├── marscode/                #   MarsCode 适配器（字节跳动）
+│   │   └── SKILL.md
+│   ├── cursor/                  #   Cursor 适配器
+│   │   └── SKILL.md
+│   ├── windsurf/                #   Windsurf 适配器（Codeium）
+│   │   └── SKILL.md
+│   ├── agents-skills/           #   CodeGeeX / Kwaipilot 共用适配器
+│   │   └── SKILL.md
+│   └── augment/                 #   Augment 适配器
+│       └── SKILL.md
 ├── core/                        # 核心工作流（平台无关）
 │   ├── scripts/                 #   Python 工作流脚本
 │   │   ├── analyze_project.py
@@ -361,7 +400,7 @@ software-copyright/
 
 | 特性 | SoftwareCopyright-Skill (原项目) | software-copyright (本项目) |
 | --- | --- | --- |
-| 平台支持 | 仅 Codex | Codex + Claude Code + Comate + Trae |
+| 平台支持 | 仅 Codex | Codex + Claude Code + Comate + Trae + CodeBuddy + Qoder + MarsCode + Cursor + Windsurf + CodeGeeX + Kwaipilot + Augment |
 | 架构 | 单体 `software-copyright-materials/` | `core/` + `adapters/` 分离 |
 | 安装方式 | 手动复制 | 一键 `install.py` 自动检测部署 |
 | 脚本路径 | `scripts/` | `core/scripts/` |

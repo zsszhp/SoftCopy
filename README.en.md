@@ -11,7 +11,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Python 3.8+](https://img.shields.io/badge/Python-3.8%2B-blue.svg)](https://www.python.org/)
-[![Platforms](https://img.shields.io/badge/Platforms-Codex%20%7C%20Claude%20Code%20%7C%20Comate%20%7C%20Trae-green.svg)](docs/platform-guide.md)
+[![Platforms](https://img.shields.io/badge/Platforms-12%20AI%20Assistants-green.svg)](docs/platform-guide.md)
 
 **Automatically generate a complete set of Chinese software copyright application materials (operation manual, code materials, application form info) from a real software project**
 
@@ -46,7 +46,7 @@
 
 ## Features
 
-- **Cross-platform support**: Adapts to Codex, Claude Code, Comate, and Trae — one core engine with multiple platform adapters
+- **Cross-platform support**: Adapts to Codex, Claude Code, Comate, Trae, CodeBuddy, Qoder, MarsCode, Cursor, Windsurf, CodeGeeX, Kwaipilot, and Augment — 12 AI coding assistants, one core engine with multiple platform adapters
 - **Real code only**: Code materials are extracted solely from the developer's existing project. AI-fabricated source code is strictly prohibited — suitable for developers who care about material authenticity
 - **7 mandatory human gates**: Environment confirmation, business understanding, application form fields, code selection, screenshot method, Markdown confirmation, and final verification — critical checkpoints require user approval
 - **Automatic project analysis**: Identifies frameworks, routes, pages, components, and entry files; infers software name, feature candidates, and runtime environment
@@ -70,7 +70,10 @@ The goal of this tool is straightforward:
 ```text
 ┌────────────────────────────────────────────────────────────┐
 │                     AI Coding Assistant                     │
-│  (Codex / Claude Code / Comate / Trae)                     │
+│  (Codex / Claude Code / Comate / Trae /     │
+│   CodeBuddy / Qoder / MarsCode /            │
+│   Cursor / Windsurf / CodeGeeX /            │
+│   Kwaipilot / Augment)                      │
 └──────────────┬─────────────────────────────┬───────────────┘
                │                             │
     ┌──────────▼──────────┐     ┌───────────▼───────────┐
@@ -80,12 +83,15 @@ The goal of this tool is straightforward:
     │  │ claude-code/ │   │     │  │  - analyze        │  │
     │  │ comate/      │◄──┼─────┼──┤  - extract        │  │
     │  │ trae/        │   │     │  │  - generate        │  │
-    │  └──────────────┘   │     │  │  - build          │  │
-    │  SKILL.md / CLAUDE.md    │  │  - confirm         │  │
-    └─────────────────────┘     │  └──────────────────┘  │
-                                │  references/            │
-                                │  vendor/docx-toolkit    │
-                                └─────────────────────────┘
+    │  │ codebuddy/   │   │     │  │  - build          │  │
+    │  │ qoder/       │   │     │  │  - confirm         │  │
+    │  │ marscode/    │   │     │  └──────────────────┘  │
+    │  │ cursor/      │   │     │  references/            │
+    │  │ windsurf/    │   │     │  vendor/docx-toolkit    │
+    │  │ agents-skills│   │     └─────────────────────────┘
+    │  │ augment/     │   │
+    │  └──────────────┘   │
+    └─────────────────────┘
 ```
 
 **core/** contains platform-independent workflow scripts, domain reference documents, and the DOCX generation toolkit. **adapters/** contains platform-specific entry files (SKILL.md / CLAUDE.md) that integrate the generic workflow with a particular AI coding assistant.
@@ -118,6 +124,14 @@ python install/install.py --platform codex         # Codex (OpenAI)
 python install/install.py --platform claude-code    # Claude Code (Anthropic)
 python install/install.py --platform comate         # Comate (Baidu)
 python install/install.py --platform trae           # Trae (ByteDance)
+python install/install.py --platform codebuddy      # CodeBuddy (Tencent)
+python install/install.py --platform qoder          # Qoder / 通义灵码 (Alibaba)
+python install/install.py --platform marscode       # MarsCode / 豆包 (ByteDance)
+python install/install.py --platform cursor         # Cursor
+python install/install.py --platform windsurf       # Windsurf (Codeium)
+python install/install.py --platform codegeex       # CodeGeeX (Zhipu AI)
+python install/install.py --platform kwaipilot      # Kwaipilot (Kuaishou)
+python install/install.py --platform augment        # Augment
 ```
 
 Windows users can also use PowerShell:
@@ -154,6 +168,14 @@ The AI will guide you through confirming key information and generate `软件著
 | **Claude Code** (Anthropic) | `install.py --platform claude-code` or append to `CLAUDE.md` | `adapters/claude-code/` |
 | **Comate** (Baidu) | `install.py --platform comate` or copy to `.comate/skills/software-copyright/` | `adapters/comate/` |
 | **Trae** (ByteDance) | `install.py --platform trae` or copy to `.trae/skills/software-copyright/` | `adapters/trae/` |
+| **CodeBuddy** (Tencent) | `install.py --platform codebuddy` or copy to `~/.codebuddy/skills/software-copyright/` | `adapters/codebuddy/` |
+| **Qoder / 通义灵码** (Alibaba) | `install.py --platform qoder` or copy to `.agents/skills/software-copyright/` | `adapters/qoder/` |
+| **MarsCode / 豆包** (ByteDance) | `install.py --platform marscode` or copy to `.marscode/skills/software-copyright/` | `adapters/marscode/` |
+| **Cursor** (Cursor Inc.) | `install.py --platform cursor` or copy to `.cursor/skills/software-copyright/` | `adapters/cursor/` |
+| **Windsurf** (Codeium) | `install.py --platform windsurf` or copy to `~/.codeium/windsurf/skills/software-copyright/` | `adapters/windsurf/` |
+| **CodeGeeX** (Zhipu AI) | `install.py --platform codegeex` or copy to `.agents/skills/software-copyright/` | `adapters/agents-skills/` |
+| **Kwaipilot** (Kuaishou) | `install.py --platform kwaipilot` or copy to `.agents/skills/software-copyright/` | `adapters/agents-skills/` |
+| **Augment** (Augment Code) | `install.py --platform augment` or copy to `.augment/skills/software-copyright/` | `adapters/augment/` |
 
 For detailed installation instructions, see the [Platform Installation Guide](docs/platform-guide.md).
 
@@ -300,8 +322,20 @@ software-copyright/
 │   │   └── install.md
 │   ├── comate/                  #   Comate adapter
 │   │   └── SKILL.md             #     Comate Skill entry point
-│   └── trae/                    #   Trae adapter
-│       └── SKILL.md             #     Trae Skill entry point
+│   ├── codebuddy/               #   CodeBuddy adapter (Tencent)
+│   │   └── SKILL.md
+│   ├── qoder/                   #   Qoder / 通义灵码 adapter (Alibaba)
+│   │   └── SKILL.md
+│   ├── marscode/                #   MarsCode adapter (ByteDance)
+│   │   └── SKILL.md
+│   ├── cursor/                  #   Cursor adapter
+│   │   └── SKILL.md
+│   ├── windsurf/                #   Windsurf adapter (Codeium)
+│   │   └── SKILL.md
+│   ├── agents-skills/           #   CodeGeeX / Kwaipilot shared adapter
+│   │   └── SKILL.md
+│   └── augment/                 #   Augment adapter
+│       └── SKILL.md
 ├── core/                        # Core workflow (platform-independent)
 │   ├── scripts/                 #   Python workflow scripts
 │   │   ├── analyze_project.py
@@ -345,7 +379,7 @@ software-copyright/
 
 | Feature | SoftwareCopyright-Skill (Original) | software-copyright (This Project) |
 | --- | --- | --- |
-| Platform support | Codex only | Codex + Claude Code + Comate + Trae |
+| Platform support | Codex only | Codex + Claude Code + Comate + Trae + CodeBuddy + Qoder + MarsCode + Cursor + Windsurf + CodeGeeX + Kwaipilot + Augment |
 | Architecture | Monolithic `software-copyright-materials/` | `core/` + `adapters/` separation |
 | Installation | Manual copy | One-click `install.py` auto-detection |
 | Script paths | `scripts/` | `core/scripts/` |
